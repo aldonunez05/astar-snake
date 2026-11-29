@@ -230,10 +230,8 @@ draw()
 setSpeed(100)
 
 const speedSlider = document.getElementById("speed")
-const speedValue = document.getElementById("speed-value")
 
 speedSlider.addEventListener("input", () => {
-    const ms = Number(speedSlider.value)
-    speedValue.textContent = `${ms} ms`
+    const ms = 200 - Number(speedSlider.value)
     setSpeed(ms)
 })
