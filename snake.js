@@ -21,6 +21,7 @@ function randomCell(){
     ]
 }
 
+let gameOver = false
 let score = 0
 let snake = [[5,5]]
 let direction = "RIGHT"
@@ -198,6 +199,7 @@ function step(){
 
     if (hitWall || hitSelf){
         console.log(`Game Over! Score: ${score}`)
+        gameOver = true
         clearInterval(timer)
         drawGameOver()
         return
@@ -217,5 +219,19 @@ function step(){
     draw()
 }
 
+let timer = null 
+
+function setSpeed(ms){
+    if (gameOver) return
+    clearInterval(timer)
+    timer = setInterval(step, ms)
+}
 draw()
-const timer = setInterval(step, 100)
+setSpeed(100)
+
+const speedSlider = document.getElementById("speed")
+
+speedSlider.addEventListener("input", () => {
+    const ms = 200 - Number(speedSlider.value)
+    setSpeed(ms)
+})

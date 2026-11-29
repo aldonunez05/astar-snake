@@ -9,6 +9,7 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       background: #111;
@@ -18,9 +19,22 @@
       width: min(500px, calc(100vw - 32px), calc(100vh - 32px));
       height: auto;
     }
+    #speed-control {
+      color: white;
+      font-family: Arial, sans-serif;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
+    <label id="speed-control">
+    Slower 
+    <input type="range" id="speed" min="10" max="190" step="10" value="100">
+    Faster
+    </label>
   <canvas id="game" width="500" height="500"></canvas>
   <script src="snake.js"></script>
 </body>
