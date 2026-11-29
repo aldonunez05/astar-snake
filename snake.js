@@ -217,5 +217,20 @@ function step(){
     draw()
 }
 
+let timer = null 
+
+function setSpeed(ms){
+    clearInterval(timer)
+    timer = setInterval(step, ms)
+}
 draw()
-const timer = setInterval(step, 100)
+setSpeed(100)
+
+const speedSlider = document.getElementById("speed")
+const speedValue = document.getElementById("speed-value")
+
+speedSlider.addEventListener("input", () => {
+    const ms = Number(speedSlider.value)
+    speedValue.textContent = `${ms} ms`
+    setSpeed(ms)
+})
